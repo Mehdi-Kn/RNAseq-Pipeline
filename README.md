@@ -1,5 +1,19 @@
 # RNA-Seq Pipeline in R
 
+## Colorectal cancer · Paired differential expression
+
+Across 18 patients, 850 genes had higher RNA abundance and 1,817 had lower abundance in primary tumors than in matched normal colon at Benjamini–Hochberg FDR < 0.05 and absolute log₂ fold change ≥ 1. The full edgeR analysis starts with 36 public count libraries.
+
+[Study walkthrough and reproduction instructions](medical/README.md) · [Data](medical/data/) · [Results](medical/results/tables/) · [All 2,667 DEGs](medical/results/tables/DEGs.tsv) · [Top ten](medical/results/tables/top10.tsv)
+
+![Which genes changed?](medical/results/figures/volcano.png)
+
+![What do the ten leading genes show?](medical/results/figures/top10_heatmap.png)
+
+---
+
+## Additional teaching material
+
 This repository contains seven R workflow scripts and a separately tested example using published Arabidopsis drought measurements. The example works offline with base R. The original sequencing workflow requires additional inputs and tools and has not been validated end to end here.
 
 ## Reproduce a published result

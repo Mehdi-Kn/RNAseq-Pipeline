@@ -1,0 +1,26 @@
+name: Reproduce medical study
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  medical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r medical/requirements.txt
+      - name: Install Bioconductor
+        run: |
+          "$CONDA/bin/conda" env create -p "$RUNNER_TEMP/paired" -f medical/environment.yml
+          echo "RSCRIPT=$RUNNER_TEMP/paired/bin/Rscript" >> "$GITHUB_ENV"
+      - run: python medical/reproduce.py

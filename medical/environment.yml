@@ -1,0 +1,12 @@
+name: paired-colon
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - r-base=4.5.3
+  - bioconductor-edger=4.10.7
+  - bioconductor-limma=3.68.5
+  - r-statmod=1.5.3
+  - python=3.12
+  - pip
