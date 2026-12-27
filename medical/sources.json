@@ -1,0 +1,20 @@
+{
+  "source": "Kim et al. 10.1016/j.molonc.2014.06.016 \u00b7 GSE50760",
+  "retrieved_utc": "2026-12-27",
+  "terms": "Public NCBI generated gene counts. See https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html. Third-party terms apply.",
+  "method": "NCBI GRCh38.p13 GeneID counts, primary tumor and normal colon. Filter out metastases. Current symbols are for display. Freeze the names as the annotation source changes.",
+  "downloads": {
+    "meta.gz": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE50nnn/GSE50760/matrix/GSE50760_series_matrix.txt.gz",
+      "sha256": "80dfa9ffa22713197af8151aefe21ce95b4ad2380ea13bc43d594b634128c741"
+    },
+    "counts.gz": {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/download/?acc=GSE50760&format=file&file=GSE50760_raw_counts_GRCh38.p13_NCBI.tsv.gz&type=rnaseq_counts",
+      "sha256": "ffa68762e84954bd038fda10c408b0eecc0ba725f181dd15c8dbcbbfc44ebeb1"
+    },
+    "info.gz": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Mammalia/Homo_sapiens.gene_info.gz",
+      "sha256": "7f3874469e169e06baa7fc769ac6d00eeca83243887651ebfe4b27898a87c9ef"
+    }
+  }
+}
