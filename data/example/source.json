@@ -1,0 +1,14 @@
+{
+  "type": "article",
+  "modules": "08",
+  "credit": "Xu et al. (2023)",
+  "doi": "10.3389/fpls.2023.1220928",
+  "location": "Supplementary Table 3 GSE202931 TAIR10 Araport11",
+  "license": "CC BY",
+  "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10387551/",
+  "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10387551.1/Table_3.xlsx",
+  "retrieved_utc": "2026-12-27",
+  "original_sha256": "922070ae5855d307e95a77988ad9afd9137a7e950df48d6a1bcb2be745262a06",
+  "file": "t3.tsv",
+  "sha256": "4f81e7ef84cf6caf0d042035b615a18d6f4342e6ad75f63cb50bcffe174ef3db"
+}
