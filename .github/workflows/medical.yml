@@ -18,9 +18,9 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: python -m pip install -r medical/requirements.txt
+      - run: python -m pip install -r examples/colorectal-cancer/requirements.txt
       - name: Install Bioconductor
         run: |
-          "$CONDA/bin/conda" env create -p "$RUNNER_TEMP/paired" -f medical/environment.yml
+          "$CONDA/bin/conda" env create -p "$RUNNER_TEMP/paired" -f examples/colorectal-cancer/environment.yml
           echo "RSCRIPT=$RUNNER_TEMP/paired/bin/Rscript" >> "$GITHUB_ENV"
-      - run: python medical/reproduce.py
+      - run: python examples/colorectal-cancer/reproduce.py

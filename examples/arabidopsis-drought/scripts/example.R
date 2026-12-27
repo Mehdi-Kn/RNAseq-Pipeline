@@ -14,7 +14,7 @@ summarize_days <- function(d, cutoff, minimum = 1) {
 }
 
 main <- function() {
-    d <- read.delim("data/example/t3.tsv")
+    d <- read.delim("data/t3.tsv")
     stopifnot(nrow(d) == 31089L)
     strict <- summarize_days(d, 0.01)
     wider <- summarize_days(d, 0.05)

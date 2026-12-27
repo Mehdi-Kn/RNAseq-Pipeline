@@ -1,4 +1,4 @@
-# Run from medical/. All statistics use the matched design.
+# Run from examples/colorectal-cancer/. All statistics use the matched design.
 dir.create("results/tables", recursive=TRUE, showWarnings=FALSE)
 library(edgeR)
 read <- function(path) read.delim(path, check.names=FALSE, stringsAsFactors=FALSE,
