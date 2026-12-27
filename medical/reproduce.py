@@ -27,16 +27,27 @@ def check(expected, actual):
             # Numerical ties can swap neighboring ranks across BLAS builds.
             # Validate the entire gene universe by exact ID, retaining strict
             # ordering for the separate DEG, top ten and top hundred tables.
-            a, b = [x.set_index("GeneID", verify_integrity=True).sort_index() for x in (a, b)]
+            assert a.GeneID.is_unique and b.GeneID.is_unique
+            a, b = [x.set_index("GeneID").sort_index() for x in (a, b)]
             pd.testing.assert_index_equal(a.index, b.index, exact=True)
         if expected.name == "pca.tsv":
             # Principal axes can flip sign on different LAPACK implementations.
             for col in ["PC1", "PC2", "PC3"]:
                 if np.dot(a[col], b[col]) < 0:
                     b[col] *= -1
-        pd.testing.assert_frame_equal(
-            a, b, check_exact=False, rtol=1e-5, atol=1e-10, obj=expected.name
-        )
+        pd.testing.assert_index_equal(a.columns, b.columns)
+        for col in a:
+            # BLAS differences near zero can overwhelm a relative tolerance.
+            # Preserve precision for tail probabilities and exact discrete data.
+            probability = col in {"PValue", "FDR", "TREAT_FDR"}
+            pd.testing.assert_series_equal(
+                a[col],
+                b[col],
+                check_exact=not pd.api.types.is_float_dtype(a[col]),
+                rtol=1e-5,
+                atol=1e-10 if probability else 1e-7,
+                obj=f"{expected.name} / {col}",
+            )
     else:
         raise ValueError(expected)
 
