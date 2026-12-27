@@ -18,6 +18,8 @@ python reproduce.py
 
 The verifier checks SHA-256 digests, rebuilds in a temporary directory without downloads, compares every result table with numeric tolerance and checks that PNG and SVG files render. To regenerate the working files in this directory, run `Rscript --vanilla model.R` then `python run.py`.
 
+The full test table is matched by GeneID because near-tied P values can change order across numerical libraries. The DEG and top lists must preserve their order. Counts, identifiers and calls must match exactly. Floating-point comparisons use relative tolerance 0.00001 with absolute tolerance 1e−10 for P values and adjusted P values, 1e−7 for other continuous estimates. This accommodates rounding near zero without changing any classification rule.
+
 ## Inputs and provenance
 
 [Data](data/) · [Input digests](inputs.json) · [Sources and usage terms](sources.json)
