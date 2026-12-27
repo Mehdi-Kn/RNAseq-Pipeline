@@ -71,7 +71,7 @@ BEST4 RNA is lower in every tumor pair. BEST4-positive intestinal epithelial cel
 
 ## 4. Does the average represent individuals?
 
-Subtract each normal log₂ CPM from its matched tumor value. OTOP3 is lower in all 18 pairs and KRT80 is higher in 17. Look for points across zero before relying on the average. The plotted differences use a prior count for display. The fitted coefficient comes from the count model and can differ from the median point.
+Pairs with two zero counts are ties and contribute to neither direction. Subtract each normal log₂ CPM from its matched tumor value. OTOP3 is lower in all 18 pairs and KRT80 is higher in 17. Look for points across zero before relying on the average. The plotted differences use a prior count for display. The fitted coefficient comes from the count model and can differ from the median point.
 
 ![Does the average represent individuals?](results/figures/paired_changes.png)
 

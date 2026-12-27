@@ -32,6 +32,14 @@ normal <- which(samples$tissue=="Normal")
 tumor <- which(samples$tissue=="Tumor")
 stopifnot(identical(samples$pair[normal], samples$pair[tumor]))
 delta <- lc[,tumor]-lc[,normal]
+# Scaling the prior by library size can leave rounding noise for two zeros.
+both_zero <- y$counts[,tumor]==0 & y$counts[,normal]==0
+stopifnot(all(abs(delta[both_zero]) < 1e-10))
+delta[both_zero] <- 0
+# Scaling the prior by library size can leave rounding noise for two zeros.
+both_zero <- y$counts[,tumor]==0 & y$counts[,normal]==0
+stopifnot(all(abs(delta[both_zero]) < 1e-10))
+delta[both_zero] <- 0
 res$concordant_pairs <- rowSums(sign(delta)==sign(res$logFC))
 res <- cbind(y$genes,res)
 res <- res[order(res$FDR,res$PValue,res$GeneID),]
