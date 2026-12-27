@@ -1,37 +1,17 @@
 # RNA-Seq Pipeline in R
 
-## Colorectal cancer · Paired differential expression
+## Worked examples
 
-Across 18 patients, 850 genes had higher RNA abundance and 1,817 had lower abundance in primary tumors than in matched normal colon at Benjamini–Hochberg FDR < 0.05 and absolute log₂ fold change ≥ 1. The full edgeR analysis starts with 36 public count libraries.
+| Example | Starting data | Explore |
+|---|---|---|
+| [Colorectal cancer](examples/colorectal-cancer/README.md) | 36 human RNA-seq libraries from 18 matched pairs | [Results guide](examples/colorectal-cancer/results/README.md) · [Volcano](examples/colorectal-cancer/results/figures/volcano.png) · [Top-ten heatmap](examples/colorectal-cancer/results/figures/top10_heatmap.png) · [DEGs](examples/colorectal-cancer/results/tables/DEGs.tsv) |
+| [Arabidopsis drought](examples/arabidopsis-drought/README.md) | Published gene comparisons at four time points | [Time course](examples/arabidopsis-drought/results/figures/drought.png) · [Table](examples/arabidopsis-drought/results/tables/drought.tsv) |
 
-[Study walkthrough and reproduction instructions](medical/README.md) · [Data](medical/data/) · [Results](medical/results/tables/) · [All 2,667 DEGs](medical/results/tables/DEGs.tsv) · [Top ten](medical/results/tables/top10.tsv)
+[Browse the examples](examples/) · [Interactive cancer analysis](https://mehdi-kn.github.io/genomicslab/website/medical.html) · [Interactive drought analysis](https://mehdi-kn.github.io/genomicslab/website/public/08-transcriptomics.html#explorer)
 
-![Which genes changed?](medical/results/figures/volcano.png)
+## Original sequencing workflow
 
-![What do the ten leading genes show?](medical/results/figures/top10_heatmap.png)
-
----
-
-## Additional teaching material
-
-This repository contains seven R workflow scripts and a separately tested example using published Arabidopsis drought measurements. The example works offline with base R. The original sequencing workflow requires additional inputs and tools and has not been validated end to end here.
-
-## Reproduce a published result
-
-Run these commands from the repository root using R 4.5.
-
-```bash
-Rscript --vanilla scripts/example.R
-Rscript --vanilla tests/example.R
-```
-
-![Counts at four time points and their union. At adjusted P below 0.01, 12,523 unique targets pass. At 0.05, 13,250 pass.](results/figures/drought.png)
-
-**Why count each target once?** A target can pass on several days. With absolute log2 fold change at least one and adjusted P below 0.01, the 28,454 qualifying comparisons represent 12,523 distinct targets. The methods and Figure 1C cutoff reproduces the reported total. The 0.05 cutoff mentioned in the Results text yields 727 more.
-
-**Biological interpretation.** More targets meet the threshold late in this time course. The comparisons share day 0 as a baseline, so plant age also changes with time without water. This count cannot establish which changes confer drought tolerance. The supplement was preselected and does not allow us to refit the full expression model.
-
-[Source and reuse terms](data/example/README.md) · [Published estimates](data/example/t3.tsv) · [Result table](results/tables/drought.tsv) · [Interactive lesson](https://mehdi-kn.github.io/genomicslab/website/public/08-transcriptomics.html#explorer)
+The seven [R scripts](scripts/) cover raw-read processing through functional analysis. They require additional inputs and tools and have not been validated end to end here. The two examples above are independently tested and can run without raw reads.
 
 ## Table of Contents
 
