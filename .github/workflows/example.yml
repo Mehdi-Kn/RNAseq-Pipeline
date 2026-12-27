@@ -1,0 +1,20 @@
+name: Reproduce the public data example
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.1'
+      - run: python3 -c "import hashlib,json,pathlib; p=pathlib.Path('data/example'); assert hashlib.sha256((p/'t3.tsv').read_bytes()).hexdigest()==json.loads((p/'source.json').read_text())['sha256']"
+      - run: Rscript --vanilla scripts/example.R
+      - run: Rscript --vanilla tests/example.R
+      - run: git diff --exit-code -- results/tables
