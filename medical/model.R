@@ -36,11 +36,10 @@ delta <- lc[,tumor]-lc[,normal]
 both_zero <- y$counts[,tumor]==0 & y$counts[,normal]==0
 stopifnot(all(abs(delta[both_zero]) < 1e-10))
 delta[both_zero] <- 0
-# Scaling the prior by library size can leave rounding noise for two zeros.
-both_zero <- y$counts[,tumor]==0 & y$counts[,normal]==0
-stopifnot(all(abs(delta[both_zero]) < 1e-10))
-delta[both_zero] <- 0
 res$concordant_pairs <- rowSums(sign(delta)==sign(res$logFC))
+# Regression check for two genes with an unobserved pair.
+stopifnot(res$concordant_pairs[match(153572, y$genes$GeneID)]==11,
+          res$concordant_pairs[match(1440, y$genes$GeneID)]==16)
 res <- cbind(y$genes,res)
 res <- res[order(res$FDR,res$PValue,res$GeneID),]
 hits <- res[res$status!="Other",]
